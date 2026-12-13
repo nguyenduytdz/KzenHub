@@ -1,414 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KZENHUB - Premium Access System</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px 16px;
-      color: #f8fafc;
-      background-color: #09040b;
-      background-image:
-        radial-gradient(circle at 50% 20%, rgba(236, 72, 153, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14), transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-      overflow-x: hidden;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 410px;
-      background: linear-gradient(180deg, rgba(26, 11, 29, 0.94) 0%, rgba(15, 7, 18, 0.97) 100%);
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      border-radius: 22px;
-      padding: 24px 20px 22px;
-      box-shadow:
-        0 0 35px rgba(236, 72, 153, 0.18),
-        0 20px 50px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(12px);
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-    }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mini-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #f472b6, #db2777);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #fff;
-      box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
-    }
-
-    .brand-mini-name {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #f9a8d4;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: #f472b6;
-      background: rgba(236, 72, 153, 0.12);
-      border: 1px solid rgba(244, 114, 182, 0.3);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f472b6;
-      box-shadow: 0 0 8px #f472b6;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .logo-ring {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
-      border-radius: 26px;
-      border: 1px dashed rgba(244, 114, 182, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .logo-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #f472b6 0%, #db2777 55%, #9d174d 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 34px;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: 0 10px 28px rgba(219, 39, 119, 0.5);
-    }
-
-    h1 {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: #f472b6;
-      text-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      color: #9ca3af;
-      text-transform: uppercase;
-    }
-
-    .timer-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-    }
-
-    .timer-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.1px;
-      color: #d1d5db;
-    }
-
-    .timer-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: rgba(236, 72, 153, 0.16);
-      color: #f472b6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-    }
-
-    .timer-value {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #f472b6;
-    }
-
-    .key-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-    }
-
-    .key-label {
-      color: #d1d5db;
-    }
-
-    .key-tag {
-      color: #f472b6;
-    }
-
-    .key-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(10, 5, 13, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 8px 8px 8px 12px;
-      margin-bottom: 14px;
-    }
-
-    .key-code {
-      flex: 1;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 12.5px;
-      color: #f3f4f6;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      user-select: all;
-    }
-
-    .mini-copy-btn {
-      background: linear-gradient(135deg, #ec4899, #db2777);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
-      flex-shrink: 0;
-    }
-
-    .mini-copy-btn:active {
-      transform: scale(0.96);
-    }
-
-    .main-copy-btn {
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #db2777 0%, #ec4899 50%, #f472b6 100%);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
-      transition: transform 0.1s, filter 0.2s;
-    }
-
-    .main-copy-btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .main-copy-btn:active {
-      transform: scale(0.98);
-    }
-
-    .main-copy-btn.copied,
-    .mini-copy-btn.copied {
-      background: linear-gradient(90deg, #16a34a, #22c55e);
-    }
-
-    .status-line {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: #f472b6;
-    }
-
-    .footer-note {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      color: #6b7280;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>KzenHub Premium</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="card">
-    <div class="top-bar">
-      <div class="brand-mini">
-        <div class="brand-mini-icon">K</div>
-        <span class="brand-mini-name">KZENHUB</span>
-      </div>
-      <div class="status-pill">
-        <span class="dot"></span>
-        ONLINE
-      </div>
-    </div>
+<div class="particles" id="particles"></div>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+<nav class="menu-panel" id="menuPanel">
+  <a href="/">Trang chủ</a>
+  <a href="/admin.html">Admin Login</a>
+</nav>
 
-    <section class="hero">
-      <div class="logo-ring">
-        <div class="logo-box">K</div>
-      </div>
-      <h1>KZENHUB</h1>
-      <div class="subtitle">PREMIUM ACCESS SYSTEM</div>
-    </section>
+<main class="card">
+  <header class="header">
+    <div class="brand"><div class="brand-icon">K</div><span>KZENHUB</span></div>
+    <div class="online">ONLINE</div>
+  </header>
 
-    <div class="timer-box">
-      <div class="timer-left">
-        <span class="timer-icon">↻</span>
-        <span>KEY REFRESH IN</span>
-      </div>
-      <span class="timer-value" id="countdown">00:04:00</span>
-    </div>
+  <section class="hero">
+    <div class="logo">K</div>
+    <h1>KZENHUB</h1>
+    <p>PREMIUM ACCESS SYSTEM</p>
+  </section>
 
-    <div class="key-header">
-      <span class="key-label">YOUR ACCESS KEY</span>
-      <span class="key-tag">✦ 24H KEY</span>
-    </div>
+  <div class="divider"></div>
 
-    <div class="key-input-row">
-      <!-- Sửa chuỗi key cố định hoặc danh sách key ở script bên dưới -->
-      <span class="key-code" id="accessKey">KzenHubKeymgDLuy5PqzcPllVyHq6e6Ah181hGlykKpfhwl</span>
-      <button type="button" class="mini-copy-btn" id="miniCopyBtn" onclick="handleCopyKey()">COPY</button>
-    </div>
+  <div class="key-heading">
+    <h3>ACTIVATE YOUR KEY</h3>
+    <span>✦ PREMIUM ACCESS</span>
+  </div>
 
-    <button type="button" class="main-copy-btn" id="mainCopyBtn" onclick="handleCopyKey()">
-      ✦ &nbsp;COPY KEY
-    </button>
+  <label class="field-label" for="licenseKey">YOUR ACCESS KEY</label>
+  <input id="licenseKey" class="text-input" type="text"
+    placeholder="Nhập Key KzenHub..." autocomplete="off" spellcheck="false">
 
-    <div class="status-line">● SYSTEM ACTIVE &nbsp;•&nbsp; AUTO KEY REFRESH</div>
-    <div class="footer-note">KZENHUB © 2026 • ALL RIGHTS RESERVED</div>
-  </main>
+  <button class="gold-btn" id="activateBtn">✦ &nbsp; ACTIVATE KEY &nbsp; ✦</button>
+  <p class="message" id="message" aria-live="polite"></p>
 
-  <script>
-    // Danh sách key mẫu khi hết giờ đếm ngược (bạn có thể tự đổi)
-    const keyPool = [
-      "KzenHubKeymgDLuy5PqzcPllVyHq6e6Ah181hGlykKpfhwl",
-      "KzenHubKey9xR4mT2vLp8Qn7wZ3yB6cF1hJ5kN0sD8gM4pL",
-      "KzenHubKey7vC2nX9bM4kL6pQ8wZ1tR5yH3jF8gD2sA6mN9x"
-    ];
+  <div class="footer">
+    <div class="active">● <span>SYSTEM ACTIVE</span> &nbsp; • &nbsp; SECURE CHECK</div>
+    <div class="copyright">KZENHUB © 2026 • ALL RIGHTS RESERVED</div>
+  </div>
+</main>
 
-    let poolIndex = 0;
-    let remainingSeconds = 4 * 60; // 00:04:00
-
-    const countdownEl = document.getElementById("countdown");
-    const accessKeyEl = document.getElementById("accessKey");
-    const mainCopyBtn = document.getElementById("mainCopyBtn");
-    const miniCopyBtn = document.getElementById("miniCopyBtn");
-
-    function formatTime(totalSec) {
-      const hrs = Math.floor(totalSec / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
-    }
-
-    function rotateKey() {
-      poolIndex = (poolIndex + 1) % keyPool.length;
-      accessKeyEl.textContent = keyPool[poolIndex];
-      remainingSeconds = 4 * 60;
-    }
-
-    setInterval(() => {
-      if (remainingSeconds > 0) {
-        remainingSeconds -= 1;
-      } else {
-        rotateKey();
-      }
-      countdownEl.textContent = formatTime(remainingSeconds);
-    }, 1000);
-
-    function setCopiedState() {
-      mainCopyBtn.textContent = "✓  COPIED KEY!";
-      miniCopyBtn.textContent = "COPIED";
-      mainCopyBtn.classList.add("copied");
-      miniCopyBtn.classList.add("copied");
-
-      setTimeout(() => {
-        mainCopyBtn.innerHTML = "✦ &nbsp;COPY KEY";
-        miniCopyBtn.textContent = "COPY";
-        mainCopyBtn.classList.remove("copied");
-        miniCopyBtn.classList.remove("copied");
-      }, 1800);
-    }
-
-    function handleCopyKey() {
-      const keyValue = accessKeyEl.textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(keyValue).then(setCopiedState).catch(() => fallbackCopy(keyValue));
-      } else {
-        fallbackCopy(keyValue);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand("copy");
-      document.body.removeChild(tempInput);
-      setCopiedState();
-    }
-  </script>
+<script src="/user.js"></script>
 </body>
 </html>
