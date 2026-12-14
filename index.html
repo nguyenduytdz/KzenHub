@@ -2,51 +2,798 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>KzenHub Premium</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KzenHub Key System</title>
+<style>
+:root {
+ --bg: #070707;
+ --header-bg: #0b0b0b;
+ --card-bg: linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
+ --card-border: rgba(255, 255, 255, 0.14);
+ --surface: #141414;
+ --surface-2: #1d1d1d;
+ --drawer-bg: #161616;
+ --text: #ffffff;
+ --muted: #8c8c8c;
+ --border: rgba(255, 255, 255, 0.12);
+ --border-strong: rgba(255, 255, 255, 0.22);
+ --btn-bg: #1c1c1c;
+ --shadow: 0 22px 65px rgba(0, 0, 0, 0.92);
+}
+
+body.light-theme {
+ --bg: #f1f3f5;
+ --header-bg: #ffffff;
+ --card-bg: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+ --card-border: rgba(15, 23, 42, 0.14);
+ --surface: #ffffff;
+ --surface-2: #f4f6f8;
+ --drawer-bg: #ffffff;
+ --text: #111111;
+ --muted: #555555;
+ --border: rgba(15, 23, 42, 0.12);
+ --border-strong: rgba(15, 23, 42, 0.22);
+ --btn-bg: #e9ecef;
+ --shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+}
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:background-color .25s ease,color .25s ease
+}
+
+.preloader{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:#070707;
+ display:grid;
+ place-items:center;
+ transition:opacity .45s ease,visibility .45s ease
+}
+.preloader.fade-out{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none
+}
+.loader-container{
+ position:relative;
+ width:320px;
+ height:320px;
+ display:grid;
+ grid-template-columns:repeat(6,1fr);
+ grid-template-rows:repeat(6,1fr);
+ place-items:center
+}
+.loader-container .area{
+ width:100%;
+ height:100%;
+ border:1px solid rgba(255,255,255,0.04)
+}
+.loader-container .btn{
+ position:absolute;
+ bottom:14px;
+ right:14px;
+ z-index:4;
+ background:#1b1b1b;
+ color:#e8b944;
+ border:1px solid rgba(232,185,68,0.4);
+ border-radius:8px;
+ padding:6px 12px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:1px;
+ cursor:pointer
+}
+.loader-container .loader{
+ position:relative;
+ grid-column:1 / -1;
+ grid-row:1 / -1;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ pointer-events:none
+}
+.loader-container .loader .text{
+ margin:0 0 6px;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:3px;
+ color:#e8b944
+}
+.loader-container .loader > span,
+.loader-container .loader .groove span{
+ display:block;
+ height:3px;
+ width:calc(var(--i) * 1.1px);
+ border-radius:999px;
+ background:linear-gradient(90deg,#c7982c,#ffe08a,#38e08b);
+ animation:barPulse 1.1s ease-in-out infinite;
+ animation-delay:calc(var(--d) * 1ms)
+}
+.loader-container .loader .groove{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ margin:2px 0
+}
+@keyframes barPulse{
+ 0%,100%{opacity:.25;transform:scaleX(0.75)}
+ 50%{opacity:1;transform:scaleX(1.08)}
+}
+
+header{
+ min-height:66px;
+ padding:8px 16px 6px;
+ display:flex;
+ align-items:flex-start;
+ justify-content:space-between;
+ background:var(--header-bg);
+ position:relative
+}
+.header-left{display:flex;align-items:center;padding-top:3px}
+.menu{
+ background:var(--btn-bg);
+ color:var(--text);
+ border:1px solid var(--border-strong);
+ width:42px;
+ height:42px;
+ border-radius:11px;
+ font-size:20px;
+ cursor:pointer;
+ margin-top:20px;
+ display:grid;
+ place-items:center;
+ transition:transform .14s ease,border-color .2s ease
+}
+.menu:hover{border-color:#e8b944}
+.menu:active{transform:translateY(3px) scale(0.95)}
+
+main{max-width:860px;margin:4px auto 44px;padding:0 16px}
+
+.card{
+ max-width:436px;
+ min-height:610px;
+ margin:0 auto;
+ background:var(--card-bg);
+ border:1px solid var(--card-border);
+ border-radius:28px;
+ padding:24px 24px 28px;
+ box-shadow:var(--shadow);
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between
+}
+.card::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:radial-gradient(circle at 50% 26%, rgba(232,185,68,0.07), transparent 62%);
+ pointer-events:none
+}
+.card > *{position:relative;z-index:1}
+
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-row{display:flex;align-items:center;gap:12px}
+.mini-sq{
+ width:36px;height:36px;border-radius:10px;background:#1b1b1b;
+ border:1px solid var(--border-strong);display:grid;place-items:center;
+ font-weight:800;font-size:16px;color:var(--text)
+}
+.brand-name{font-size:13.5px;font-weight:800;letter-spacing:2.4px;color:var(--text)}
+.online-badge{
+ display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;
+ background:rgba(34, 197, 94, 0.14);border:1px solid rgba(52, 211, 153, 0.45);
+ box-shadow:0 0 20px rgba(34, 197, 94, 0.24);color:#38e08b;
+ font-size:11px;font-weight:800;letter-spacing:1.3px
+}
+.online-badge.expired{
+ background:rgba(239, 68, 68, 0.14);border-color:rgba(248, 113, 113, 0.5);
+ box-shadow:0 0 18px rgba(239, 68, 68, 0.25);color:#ff7777
+}
+.online-dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.hero-center{text-align:center;margin:28px 0 24px}
+.big-k-wrap{
+ position:relative;width:132px;height:132px;margin:0 auto 24px;
+ display:grid;place-items:center
+}
+.k-motion-layer{
+ position:absolute;inset:-6px;z-index:0;display:grid;place-items:center;
+ pointer-events:none;opacity:0.85
+}
+.k-motion-layer svg{position:absolute;width:0;height:0}
+.k-motion-layer .box{
+ width:126px;height:126px;border-radius:28px;
+ background:conic-gradient(from 0deg, rgba(232,185,68,0.08), rgba(255,224,138,0.75), rgba(56,224,139,0.35), rgba(232,185,68,0.08));
+ mask:url(#clipping);-webkit-mask:url(#clipping);
+ animation:kSpin 3.4s linear infinite
+}
+@keyframes kSpin{
+ 0%{transform:rotate(0deg) scale(0.96)}
+ 50%{transform:rotate(180deg) scale(1.04)}
+ 100%{transform:rotate(360deg) scale(0.96)}
+}
+.tiny-crown{
+ position:absolute;top:-10px;left:50%;transform:translateX(-58%) rotate(-14deg);
+ font-size:18px;color:#d4d4d8;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.75));
+ pointer-events:none;z-index:2
+}
+.big-k-box{
+ position:relative;z-index:1;width:112px;height:112px;border-radius:26px;
+ background:linear-gradient(145deg,#252525,#141414);
+ border:1px solid rgba(255,255,255,0.16);
+ box-shadow:0 14px 34px rgba(0,0,0,0.72),inset 0 1px 0 rgba(255,255,255,0.14);
+ display:grid;place-items:center;font-size:44px;font-weight:800;color:var(--text);
+ transition:transform .2s ease
+}
+.big-k-box.pop{transform:scale(1.05)}
+
+h1{margin:0;font-size:30px;font-weight:900;letter-spacing:2.8px;color:var(--text)}
+.subtitle{margin-top:8px;font-size:11.5px;font-weight:700;letter-spacing:2.6px;color:var(--muted)}
+
+.key-section{margin-top:6px}
+.key-head{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:1.4px
+}
+.key-head-left{color:var(--muted)}
+.random-trigger{
+ background:transparent;border:0;padding:0;color:#e5b84b;
+ font-size:11px;font-weight:800;letter-spacing:1.1px;cursor:pointer
+}
+.random-trigger:disabled{opacity:.35;cursor:not-allowed}
+
+.key-field{
+ width:100%;background:#101010;border:1px solid rgba(255,255,255,0.14);
+ border-radius:13px;padding:16px 15px;font-family:monospace;font-size:13.5px;
+ color:#e4e4e7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all
+}
+body.light-theme .key-field{background:#eef1f4;color:#18181b;border-color:rgba(15,23,42,0.16)}
+.key-field.highlight{border-color:#e8b944;box-shadow:0 0 18px rgba(232,185,68,0.28)}
+
+.copy-gold-btn{
+ width:100%;margin-top:16px;padding:17px 18px;border:0;border-radius:13px;
+ background:linear-gradient(90deg,#c7982c 0%,#f0cb69 50%,#caa037 100%);
+ color:#161006;font-size:13.5px;font-weight:900;letter-spacing:2.4px;
+ cursor:pointer;position:relative;overflow:hidden;
+ box-shadow:0 10px 26px rgba(212,165,58,0.22)
+}
+.copy-gold-btn:disabled{opacity:.45;cursor:not-allowed}
+.copy-gold-btn::after{
+ content:"";position:absolute;top:-50%;left:-35%;width:24%;height:200%;
+ background:rgba(255,255,255,0.45);transform:rotate(24deg);filter:blur(6px);
+ animation:shine 3s infinite
+}
+@keyframes shine{0%{left:-35%}65%,100%{left:135%}}
+
+.status-caption{
+ margin-top:20px;text-align:center;font-size:10.5px;font-weight:700;
+ letter-spacing:2px;color:#7c7c82;min-height:16px
+}
+.card-footer{
+ margin-top:28px;text-align:center;font-size:10px;font-weight:700;
+ letter-spacing:2.2px;color:#58585e
+}
+
+.drawer{
+ position:fixed;top:70px;right:16px;width:250px;padding:14px;
+ background:var(--drawer-bg);border:1px solid var(--border-strong);
+ border-radius:14px;box-shadow:var(--shadow);z-index:30
+}
+.drawer-title{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--muted);margin-bottom:6px}
+.drawer button,.normal{
+ width:100%;padding:11px 12px;margin-top:8px;background:var(--btn-bg);
+ color:var(--text);border:1px solid var(--border-strong);border-radius:9px;
+ font-size:13px;font-weight:700;cursor:pointer;text-align:left
+}
+
+.panel{
+ max-width:520px;margin:22px auto 0;background:var(--surface);
+ border:1px solid var(--border-strong);border-radius:20px;padding:20px;
+ box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 12px;font-size:18px;letter-spacing:1.5px;color:#e8b944}
+.dev-box{
+ background:var(--surface-2);border:1px solid var(--border);
+ border-radius:12px;padding:14px;line-height:1.65;font-size:13px
+}
+.dev-row{margin:4px 0}
+.dev-label{color:var(--muted);font-weight:700}
+
+.modal{
+ position:fixed;inset:0;background:rgba(0,0,0,0.84);
+ display:grid;place-items:center;padding:16px;z-index:50
+}
+.modalbox{
+ width:100%;max-width:360px;background:var(--drawer-bg);
+ border:1px solid rgba(248,113,113,0.45);border-radius:18px;padding:22px;
+ text-align:center;box-shadow:var(--shadow)
+}
+.modalbox h3{margin:0 0 10px;font-size:16px;letter-spacing:1.2px;color:#ff7777}
+.modalbox p{margin:0 0 14px;font-size:13px;line-height:1.55;color:var(--text)}
+
+.hidden{display:none!important}
+
+.switch{position:relative;display:inline-block;width:52px;height:28px;flex-shrink:0;transform:scale(0.92);transform-origin:left center}
+.switch #input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background-color:#2196f3;transition:.4s;overflow:hidden}
+.slider:before{position:absolute;content:"";height:21px;width:21px;left:3.5px;bottom:3.5px;background-color:white;transition:.4s;z-index:2}
+#input:checked + .slider{background-color:#182232}
+#input:checked + .slider:before{transform:translateX(24px)}
+.slider.round{border-radius:34px}
+.slider.round:before{border-radius:50%}
+.sun-moon{position:relative;height:100%;width:100%}
+.moon-dot,.light-ray,.cloud-dark,.cloud-light,.star{position:absolute;transition:.4s}
+.moon-dot{fill:#94a3b8;opacity:0}
+#input:checked + .slider .moon-dot{opacity:1}
+#moon-dot-1{width:4px;height:4px;left:34px;top:9px}
+#moon-dot-2{width:3px;height:3px;left:31px;top:17px}
+#moon-dot-3{width:3.5px;height:3.5px;left:38px;top:15px}
+.light-ray{fill:#fde047;opacity:.35}
+#input:checked + .slider .light-ray{opacity:0}
+#light-ray-1{width:14px;height:14px;left:7px;top:7px}
+#light-ray-2{width:10px;height:10px;left:9px;top:9px}
+#light-ray-3{width:6px;height:6px;left:11px;top:11px}
+.cloud-dark,.cloud-light{fill:#fff}
+.cloud-dark{opacity:.45}
+.cloud-light{opacity:.85}
+#input:checked + .slider .cloud-dark,#input:checked + .slider .cloud-light{opacity:0}
+#cloud-1{width:10px;height:10px;right:11px;bottom:3px}
+#cloud-2{width:12px;height:12px;right:5px;bottom:1px}
+#cloud-3{width:8px;height:8px;right:17px;bottom:1px}
+#cloud-4{width:10px;height:10px;right:12px;bottom:5px}
+#cloud-5{width:11px;height:11px;right:6px;bottom:3px}
+#cloud-6{width:8px;height:8px;right:16px;bottom:3px}
+.star{fill:#fef08a;opacity:0}
+#input:checked + .slider .star{opacity:1}
+#star-1{width:6px;height:6px;left:8px;top:5px}
+#star-2{width:5px;height:5px;left:17px;top:14px}
+#star-3{width:5px;height:5px;left:9px;top:18px}
+#star-4{width:4px;height:4px;left:18px;top:5px}
+</style>
 </head>
 <body>
-<div class="particles" id="particles"></div>
-<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-<nav class="menu-panel" id="menuPanel">
-  <a href="/">Trang chủ</a>
-  <a href="/admin.html">Admin Login</a>
+
+<div class="preloader" id="preloader">
+ <div class="loader-container">
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div><div class="area"></div>
+  <button class="btn" type="button" onclick="playClickSound('refresh');location.reload()">Reload</button>
+  <div class="loader">
+   <p class="text">LOADING...</p>
+   <span style="--i: 100; --d: 0;"></span>
+   <div class="groove">
+    <span style="--i: 50; --d: 100;"></span>
+    <span style="--i: 30; --d: 150;"></span>
+    <span style="--i: 50; --d: 180;"></span>
+   </div>
+   <span style="--i: 10; --d: 230;"></span>
+   <div class="groove">
+    <span style="--i: 100; --d: 240;"></span>
+    <span style="--i: 15; --d: 340;"></span>
+    <span style="--i: 140; --d: 355;"></span>
+   </div>
+   <span style="--i: 60; --d: 495;"></span>
+   <div class="groove">
+    <span style="--i: 60; --d: 555;"></span>
+    <span style="--i: 50; --d: 615;"></span>
+    <span style="--i: 20; --d: 665;"></span>
+   </div>
+   <span style="--i: 40; --d: 685;"></span>
+  </div>
+ </div>
+</div>
+
+<header>
+ <div class="header-left">
+  <!-- From Uiverse.io by RiccardoRapelli -->
+  <label class="switch" title="Bật / Tắt sáng tối">
+   <input id="input" type="checkbox" checked />
+   <div class="slider round">
+    <div class="sun-moon">
+     <svg id="moon-dot-1" class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="moon-dot-2" class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="moon-dot-3" class="moon-dot" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="light-ray-1" class="light-ray" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="light-ray-2" class="light-ray" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="light-ray-3" class="light-ray" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-1" class="cloud-dark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-2" class="cloud-dark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-3" class="cloud-dark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-4" class="cloud-light" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-5" class="cloud-light" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+     <svg id="cloud-6" class="cloud-light" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"></circle></svg>
+    </div>
+    <div class="stars">
+     <svg id="star-1" class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+     <svg id="star-2" class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+     <svg id="star-3" class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+     <svg id="star-4" class="star" viewBox="0 0 20 20"><path d="M 0 10 C 10 10,10 10 ,0 10 C 10 10 , 10 10 , 10 20 C 10 10 , 10 10 , 20 10 C 10 10 , 10 10 , 10 0 C 10 10,10 10 ,0 10 Z"></path></svg>
+    </div>
+   </div>
+  </label>
+ </div>
+
+ <button class="menu" type="button" onclick="playClickSound('menu');toggleMenu()" aria-label="Menu">☰</button>
+</header>
+
+<nav class="drawer hidden" id="drawer">
+ <div class="drawer-title">MENU</div>
+ <button type="button" onclick="playClickSound('tap');toggleDevInfo()">👨‍💻 Thông tin nhà phát triển</button>
+ <button type="button" onclick="playClickSound('refresh');refreshKey(true)">✦ Random Key Mới</button>
+ <button type="button" onclick="playClickSound('tap');copyKeysJsonForLua()">📄 Copy JSON cho Lua</button>
+ <button type="button" onclick="playClickSound('tap');toggleMenu()">Đóng menu</button>
 </nav>
 
-<main class="card">
-  <header class="header">
-    <div class="brand"><div class="brand-icon">K</div><span>KZENHUB</span></div>
-    <div class="online">ONLINE</div>
-  </header>
-
-  <section class="hero">
-    <div class="logo">K</div>
-    <h1>KZENHUB</h1>
-    <p>PREMIUM ACCESS SYSTEM</p>
-  </section>
-
-  <div class="divider"></div>
-
-  <div class="key-heading">
-    <h3>ACTIVATE YOUR KEY</h3>
-    <span>✦ PREMIUM ACCESS</span>
+<main>
+ <section class="card">
+  <div class="card-top">
+   <div class="brand-row">
+    <div class="mini-sq">K</div>
+    <div class="brand-name">KZENHUB</div>
+   </div>
+   <div class="online-badge" id="onlineBadge">
+    <span class="online-dot"></span>
+    <span id="onlineText">ONLINE</span>
+   </div>
   </div>
 
-  <label class="field-label" for="licenseKey">YOUR ACCESS KEY</label>
-  <input id="licenseKey" class="text-input" type="text"
-    placeholder="Nhập Key KzenHub..." autocomplete="off" spellcheck="false">
+  <div class="hero-center">
+   <div class="big-k-wrap">
+    <div class="k-motion-layer" aria-hidden="true">
+     <svg width="100" height="100" viewBox="0 0 100 100">
+      <defs>
+       <mask id="clipping">
+        <polygon points="0,0 100,0 100,100 0,100" fill="black"></polygon>
+        <polygon points="25,25 75,25 50,75" fill="white"></polygon>
+        <polygon points="50,25 75,75 25,75" fill="white"></polygon>
+        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+       </mask>
+      </defs>
+     </svg>
+     <div class="box"></div>
+    </div>
 
-  <button class="gold-btn" id="activateBtn">✦ &nbsp; ACTIVATE KEY &nbsp; ✦</button>
-  <p class="message" id="message" aria-live="polite"></p>
-
-  <div class="footer">
-    <div class="active">● <span>SYSTEM ACTIVE</span> &nbsp; • &nbsp; SECURE CHECK</div>
-    <div class="copyright">KZENHUB © 2026 • ALL RIGHTS RESERVED</div>
+    <span class="tiny-crown">♛</span>
+    <div class="big-k-box" id="bigKBox">K</div>
+   </div>
+   <h1>KZENHUB</h1>
+   <div class="subtitle">PREMIUM ACCESS SYSTEM</div>
   </div>
+
+  <div class="key-section">
+   <div class="key-head">
+    <span class="key-head-left">YOUR ACCESS KEY</span>
+    <button class="random-trigger" id="randomKeyBtn" type="button" onclick="playClickSound('refresh');refreshKey(true)">✦ RANDOM KEY</button>
+   </div>
+
+   <div class="key-field" id="keyField">KzenHub...</div>
+
+   <button class="copy-gold-btn" id="copyKeyBtn" type="button" onclick="playClickSound('copy');copyKeyNow()">✦ COPY KEY ✦</button>
+  </div>
+
+  <div>
+   <div class="status-caption" id="statusCaption">● SYSTEM ACTIVE • KEY GENERATED</div>
+   <div class="card-footer">KZENHUB © 2026 • ALL RIGHTS RESERVED</div>
+  </div>
+ </section>
+
+ <section class="panel hidden" id="devPanel">
+  <h2>👨‍💻 THÔNG TIN NHÀ PHÁT TRIỂN</h2>
+  <div class="dev-box">
+   <div class="dev-row"><span class="dev-label">Dự án / Hub:</span> KzenHub Key &amp; Performance UI</div>
+   <div class="dev-row"><span class="dev-label">Nhà phát triển:</span> Kenji / nguyenduytdz</div>
+   <div class="dev-row"><span class="dev-label">Phiên bản:</span> v2.6 (2026)</div>
+   <div class="dev-row"><span class="dev-label">Nền tảng hỗ trợ:</span> Mobile Android &amp; Roblox Lua UI</div>
+   <div class="dev-row"><span class="dev-label">Liên kết Lua:</span> Đọc key hợp lệ qua file JSON ngoài (<code>keys.json</code>) để tách riêng HTML và Lua.</div>
+  </div>
+  <button class="normal" type="button" onclick="playClickSound('tap');toggleDevInfo()">Đóng thông tin</button>
+ </section>
 </main>
 
-<script src="/user.js"></script>
+<div class="modal hidden" id="expiredModal">
+ <div class="modalbox">
+  <h3>⚠ KEY ĐÃ HẾT HẠN</h3>
+  <p>vui lòng hoàn thành nhiệm vụ lấy key mới</p>
+  <button class="copy-gold-btn" type="button" onclick="playClickSound('tap');startNewTask()">LÀM NHIỆM VỤ LẤY KEY MỚI</button>
+  <button class="normal" type="button" onclick="playClickSound('tap');closeExpiredModal()">Đóng thông báo</button>
+ </div>
+</div>
+
+<script>
+const KEY_TTL_MS = 24 * 60 * 60 * 1000;
+const STORAGE_KEY_RECORD = "kzenhub_active_key_record_v3";
+const STORAGE_KEY_ACTIVE_LIST = "kzenhub_active_keys_json_v3";
+const TASK_URL = "https://link4m.com/your-get-key-link";
+
+function hidePreloader() {
+ const el = document.getElementById("preloader");
+ if (!el || el.classList.contains("fade-out")) return;
+ el.classList.add("fade-out");
+ setTimeout(() => el.remove(), 500);
+}
+window.addEventListener("load", () => setTimeout(hidePreloader, 750));
+setTimeout(hidePreloader, 2000);
+
+let audioCtx = null;
+function getAudioCtx() {
+ const Ctx = window.AudioContext || window.webkitAudioContext;
+ if (!Ctx) return null;
+ if (!audioCtx) audioCtx = new Ctx();
+ if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+ return audioCtx;
+}
+
+function playClickSound(kind = "tap") {
+ try {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const map = { tap: 640, menu: 520, copy: 900, refresh: 700, switch: 580 };
+  const f = map[kind] || 640;
+  osc.type = kind === "copy" ? "triangle" : "sine";
+  osc.frequency.setValueAtTime(f, now);
+  osc.frequency.exponentialRampToValueAtTime(f * 0.5, now + 0.055);
+  gain.gain.setValueAtTime(0.08, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.065);
+ } catch (_) {}
+}
+
+const THEME_KEY = "kzenhub_theme_mode";
+const themeToggle = document.getElementById("input");
+
+function applyTheme(isDark) {
+ document.body.classList.toggle("light-theme", !isDark);
+ if (themeToggle) themeToggle.checked = Boolean(isDark);
+ try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (_) {}
+}
+
+let savedTheme = null;
+try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
+applyTheme(savedTheme === null ? true : savedTheme === "dark");
+
+if (themeToggle) {
+ themeToggle.addEventListener("change", () => {
+  playClickSound("switch");
+  applyTheme(themeToggle.checked);
+ });
+}
+
+function buildAccessKey() {
+ const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+ const bytes = new Uint8Array(24);
+ if (window.crypto && window.crypto.getRandomValues) {
+  window.crypto.getRandomValues(bytes);
+ } else {
+  for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+ }
+ let out = "";
+ for (let i = 0; i < bytes.length; i++) out += chars[bytes[i] % chars.length];
+ return "KzenHub" + out;
+}
+
+function getStoredRecord() {
+ try {
+  const raw = localStorage.getItem(STORAGE_KEY_RECORD);
+  return raw ? JSON.parse(raw) : null;
+ } catch (_) {
+  return null;
+ }
+}
+
+function getActiveList() {
+ try {
+  const raw = localStorage.getItem(STORAGE_KEY_ACTIVE_LIST);
+  const arr = raw ? JSON.parse(raw) : [];
+  return Array.isArray(arr) ? arr.filter(item => item && item.key && item.expiresAt > Date.now()) : [];
+ } catch (_) {
+  return [];
+ }
+}
+
+function saveKeyRecord(rec) {
+ try {
+  localStorage.setItem(STORAGE_KEY_RECORD, JSON.stringify(rec));
+  const list = getActiveList();
+  list.unshift({ key: rec.key, expiresAt: rec.expiresAt });
+  localStorage.setItem(STORAGE_KEY_ACTIVE_LIST, JSON.stringify(list.slice(0, 50)));
+ } catch (_) {}
+}
+
+function purgeExpiredFromList() {
+ try {
+  const active = getActiveList();
+  localStorage.setItem(STORAGE_KEY_ACTIVE_LIST, JSON.stringify(active));
+ } catch (_) {}
+}
+
+function copyKeysJsonForLua() {
+ purgeExpiredFromList();
+ document.getElementById("drawer")?.classList.add("hidden");
+ const activeKeys = getActiveList().map(x => x.key);
+ const payload = JSON.stringify({ keys: activeKeys }, null, 2);
+ const caption = document.getElementById("statusCaption");
+ const done = () => {
+  if (caption) {
+   caption.textContent = "✔ ĐÃ COPY JSON CHO LUA";
+   caption.style.color = "#38e08b";
+  }
+ };
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(payload).then(done).catch(() => fallbackCopy(payload, done));
+ } else {
+  fallbackCopy(payload, done);
+ }
+}
+
+function showExpiredLockUI() {
+ purgeExpiredFromList();
+ const badge = document.getElementById("onlineBadge");
+ const badgeText = document.getElementById("onlineText");
+ const field = document.getElementById("keyField");
+ const caption = document.getElementById("statusCaption");
+ const randomBtn = document.getElementById("randomKeyBtn");
+ const copyBtn = document.getElementById("copyKeyBtn");
+
+ if (badge) badge.classList.add("expired");
+ if (badgeText) badgeText.textContent = "EXPIRED";
+ if (field) field.textContent = "KEY HẾT HẠN - CẦN LÀM NHIỆM VỤ";
+ if (randomBtn) randomBtn.disabled = true;
+ if (copyBtn) copyBtn.disabled = true;
+ if (caption) {
+  caption.textContent = "vui lòng hoàn thành nhiệm vụ lấy key mới";
+  caption.style.color = "#ff7777";
+ }
+ document.getElementById("expiredModal")?.classList.remove("hidden");
+}
+
+function closeExpiredModal() {
+ document.getElementById("expiredModal")?.classList.add("hidden");
+}
+
+function startNewTask() {
+ closeExpiredModal();
+ try {
+  if (TASK_URL && TASK_URL.startsWith("http")) {
+   window.open(TASK_URL, "_blank", "noopener,noreferrer");
+  }
+ } catch (_) {}
+ alert("vui lòng hoàn thành nhiệm vụ lấy key mới");
+}
+
+let currentKey = "";
+let isKeyExpired = false;
+
+function initOrRefreshKey(forceNew = false, closeMenuAfter = false) {
+ if (closeMenuAfter) document.getElementById("drawer")?.classList.add("hidden");
+
+ const existing = getStoredRecord();
+ if (existing && existing.expiresAt && Date.now() > existing.expiresAt) {
+  isKeyExpired = true;
+  currentKey = existing.key || "";
+  showExpiredLockUI();
+  return;
+ }
+
+ if (!forceNew && existing && existing.key && existing.expiresAt && Date.now() <= existing.expiresAt) {
+  currentKey = existing.key;
+ } else {
+  currentKey = buildAccessKey();
+  saveKeyRecord({
+   key: currentKey,
+   createdAt: Date.now(),
+   expiresAt: Date.now() + KEY_TTL_MS
+  });
+ }
+
+ isKeyExpired = false;
+ const field = document.getElementById("keyField");
+ const caption = document.getElementById("statusCaption");
+ const bigK = document.getElementById("bigKBox");
+
+ if (field) {
+  field.textContent = currentKey;
+  field.classList.remove("highlight");
+  void field.offsetWidth;
+  field.classList.add("highlight");
+  setTimeout(() => field.classList.remove("highlight"), 450);
+ }
+ if (bigK) {
+  bigK.classList.add("pop");
+  setTimeout(() => bigK.classList.remove("pop"), 220);
+ }
+ if (caption) {
+  caption.textContent = "● SYSTEM ACTIVE • KEY GENERATED";
+  caption.style.color = "#7c7c82";
+ }
+}
+
+function refreshKey(closeMenuAfter = false) {
+ if (isKeyExpired) {
+  showExpiredLockUI();
+  return;
+ }
+ initOrRefreshKey(true, closeMenuAfter);
+}
+
+function copyKeyNow() {
+ if (isKeyExpired) {
+  showExpiredLockUI();
+  return;
+ }
+ const caption = document.getElementById("statusCaption");
+ const field = document.getElementById("keyField");
+ if (field) {
+  field.classList.add("highlight");
+  setTimeout(() => field.classList.remove("highlight"), 450);
+ }
+ const done = () => {
+  if (caption) {
+   caption.textContent = "✔ SYSTEM ACTIVE • KEY COPIED";
+   caption.style.color = "#38e08b";
+  }
+ };
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(currentKey).then(done).catch(() => fallbackCopy(currentKey, done));
+ } else {
+  fallbackCopy(currentKey, done);
+ }
+}
+
+function fallbackCopy(text, cb) {
+ const ta = document.createElement("textarea");
+ ta.value = text;
+ document.body.appendChild(ta);
+ ta.select();
+ document.execCommand("copy");
+ ta.remove();
+ cb();
+}
+
+function toggleMenu() {
+ document.getElementById("drawer")?.classList.toggle("hidden");
+}
+
+function toggleDevInfo() {
+ document.getElementById("drawer")?.classList.add("hidden");
+ document.getElementById("devPanel")?.classList.toggle("hidden");
+}
+
+setInterval(() => {
+ const rec = getStoredRecord();
+ if (rec && rec.expiresAt && Date.now() > rec.expiresAt && !isKeyExpired) {
+  isKeyExpired = true;
+  showExpiredLockUI();
+ }
+}, 3000);
+
+initOrRefreshKey(true, false);
+</script>
 </body>
 </html>
